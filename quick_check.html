@@ -395,7 +395,10 @@ window.downloadAllAsZip = async (boardId) => {
 
   try {
     const zip = new JSZip();
-    const folderName = (o.author || '주문자').replace(/[\\/:*?"<>|]/g, '_');
+    // 폴더명/ZIP 파일명: 다운받은 날짜(YYMMDD) + 주문자이름  예) 261215김사랑
+    const now = new Date();
+    const dlDate = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const folderName = dlDate + (o.author || '주문자').replace(/[\\/:*?"<>|]/g, '_');
     const folder = zip.folder(folderName);
 
     // 1) 주문서(메모장) 텍스트 추가
